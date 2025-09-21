@@ -1,6 +1,9 @@
 import React from 'react';
+import {sampleData} from  '../data/sampleData';
 
-function IssuesLog({ issues }) {
+function IssuesLog() {
+  const issues = sampleData.issues;
+
   const getStatusBadge = (status) => {
     let badgeClass = '';
     if (status === 'Open') badgeClass = 'badge-due';
@@ -33,6 +36,7 @@ function IssuesLog({ issues }) {
               <td>{issue.vehicle}</td>
               <td>{issue.description}</td>
               <td>{issue.mileage.toLocaleString()}</td>
+            
               <td>{getStatusBadge(issue.status)}</td>
             </tr>
           ))}
